@@ -15,17 +15,19 @@ internal sealed record ForeignKeyReferencingColumns : IEnumerable<IString>
         IStoredSchemaDataSet schemaDataset
     )
     {
-        IQueryable<IRow> rows = schemaDataset[new ForeignKeysToReferencingColumnsTable()];
-        _rows = rows.Where(x =>
-            x.Cells[new ReferenceToForeignKeyColumn()].Value.TextValue
-            == foreignKeyId.TextValue
+        IQueryable<IRow> rows = schemaDataset[new ForeignKeysToColumnsTable()];
+        _rows = new RowsByPosition(
+            rows.Where(x =>
+                x.Cells[new ReferenceToForeignKeyColumn()].Value.TextValue
+                == foreignKeyId.TextValue
+            )
         );
     }
 
     public IEnumerator<IString> GetEnumerator()
     {
         return _rows
-            .Select(row => row.Cells[new ReferenceToColumnColumn()].Value)
+            .Select(row => row.Cells[new ReferencingColumnColumn()].Value)
             .GetEnumerator();
     }
 

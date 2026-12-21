@@ -13,8 +13,10 @@ internal sealed record TableColumns : IEnumerable<IString>
     public TableColumns(IString tableId, IStoredSchemaDataSet schemaDataset)
     {
         IQueryable<IRow> rows = schemaDataset[new TablesToColumnsTable()];
-        _rows = rows.Where(x =>
-            x.Cells[new ReferenceToTableColumn()].Value.TextValue == tableId.TextValue
+        _rows = new RowsByPosition(
+            rows.Where(x =>
+                x.Cells[new ReferenceToTableColumn()].Value.TextValue == tableId.TextValue
+            )
         );
     }
 

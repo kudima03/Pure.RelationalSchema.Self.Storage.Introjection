@@ -30,14 +30,18 @@ SchemasIntrojection → SchemaIntrojection (ISchema)
     TableColumns → ColumnFromRow (IColumn) → ColumnTypeFromRow (IColumnType)
     TableIndexes → IndexFromRow (IIndex) → IndexColumns
   SchemaForeignKeys → ForeignKeyFromRow (IForeignKey)
-    ForeignKeyReferencingColumns / ForeignKeyReferencedColumns
+    ForeignKeyReferencingColumns / ForeignKeyReferencedColumns (rows of foreign_keys_to_columns)
 ```
 
 **Table/column descriptors** come from `Pure.RelationalSchema.Self.Schema`. Each internal type keys into the dataset using typed table and column objects (e.g. `new SchemasTable()`, `new UuidColumn()`, `new NameColumn()`).
 
+**Column order:** `TableColumns`, `IndexColumns` and the two foreign key column readers sort their rows with `RowsByPosition`, by the numeric `position` cell (cells hold text, so "10" must not sort before "2"). Row order from the storage is never relied on.
+
+**Equality:** the introjected entities (`SchemaIntrojection`, `TableFromRow`, `ColumnFromRow`, `ColumnTypeFromRow`, `IndexFromRow`, `ForeignKeyFromRow`) throw `NotSupportedException` from `Equals`, `GetHashCode` and `ToString`, as in Pure.Primitives.
+
 **Bool-from-string conversion** uses `BoolSwitch<T>` from `Pure.Primitives.Switches` with `DeterminedHash` from `Pure.RelationalSchema.Storage.HashCodes` for key equality.
 
-**Tests** run against a real PostgreSQL instance via Testcontainers — no in-memory or mocked storage. The test creates an actual schema via `Pure.RelationalSchema.Storage.PostgreSQL`, populates it with `Pure.RelationalSchema.Self.Storage.Projection`, introspects it with `SchemasIntrojection`, and verifies structural equality via `SchemaHash`.
+**Tests** run against a real PostgreSQL instance via Testcontainers — no in-memory or mocked storage. The test creates an actual schema via `Pure.RelationalSchema.Storage.PostgreSQL`, populates it with `Pure.RelationalSchema.Self.Storage.Projection`, introspects it with `SchemasIntrojection`, and verifies structural equality via `SchemaHash`. `IntrojectedSchemaFixture` stores every table's rows in reverse order, so the column order tests prove that the order comes from `position`.
 
 **Multi-targeting:** net7.0, net8.0, net9.0, net10.0, net11.0. `IsAotCompatible` is `false`.
 

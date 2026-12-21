@@ -32,4 +32,19 @@ internal sealed record TableFromRow : ITable
         new TableIndexes(_row.Cells[new UuidColumn()].Value, _schemaDataset).Select(
             x => new IndexFromRow(x, _schemaDataset)
         );
+
+    public bool Equals(TableFromRow? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotSupportedException();
+    }
+
+    public override string ToString()
+    {
+        throw new NotSupportedException();
+    }
 }

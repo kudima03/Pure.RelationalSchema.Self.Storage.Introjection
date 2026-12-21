@@ -27,4 +27,19 @@ internal sealed record ColumnFromRow : IColumn
             _row.Cells[new ReferenceToColumnTypeColumn()].Value,
             _schemaDataset
         );
+
+    public bool Equals(ColumnFromRow? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotSupportedException();
+    }
+
+    public override string ToString()
+    {
+        throw new NotSupportedException();
+    }
 }

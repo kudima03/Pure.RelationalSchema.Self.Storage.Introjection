@@ -28,4 +28,19 @@ internal sealed record IndexFromRow : IIndex
         new IndexColumns(_row.Cells[new UuidColumn()].Value, _schemaDataset).Select(
             x => new ColumnFromRow(x, _schemaDataset)
         );
+
+    public bool Equals(IndexFromRow? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotSupportedException();
+    }
+
+    public override string ToString()
+    {
+        throw new NotSupportedException();
+    }
 }
