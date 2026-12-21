@@ -16,9 +16,11 @@ internal sealed record ForeignKeyReferencedColumns : IEnumerable<IString>
     )
     {
         IQueryable<IRow> rows = schemaDataset[new ForeignKeysToColumnsTable()];
-        _rows = rows.Where(x =>
-            x.Cells[new ReferenceToForeignKeyColumn()].Value.TextValue
-            == foreignKeyId.TextValue
+        _rows = new RowsByPosition(
+            rows.Where(x =>
+                x.Cells[new ReferenceToForeignKeyColumn()].Value.TextValue
+                == foreignKeyId.TextValue
+            )
         );
     }
 
