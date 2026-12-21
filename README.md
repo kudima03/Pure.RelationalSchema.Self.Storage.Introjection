@@ -21,11 +21,19 @@ The single public entry point is `SchemasIntrojection`. It wraps a dataset and l
 
 `SchemasIntrojection` implements `IQueryable<ISchema>` and proxies `ElementType`, `Expression`, and `Provider` from the underlying LINQ query. Enumeration materialises each `ISchema` with its complete object graph: tables → columns → types, tables → indexes, and schema → foreign keys.
 
+The columns of a table and of an index, and the column pairs of a foreign key, come back in the order they were projected: they are sorted by the stored `position`, not by the order in which the storage returns rows.
+
+The introjected schema, table, column, column type, index and foreign key throw `NotSupportedException` from `Equals`, `GetHashCode` and `ToString`. Compare them with the hashes of `Pure.RelationalSchema.HashCodes` (e.g. `SchemaHash`) instead.
+
+## Storage format
+
+The storage must have been created from the self-schema of `Pure.RelationalSchema.Self.Schema` 0.1.0-preview.7.0.0 and filled by `Pure.RelationalSchema.Self.Storage.Projection` 0.1.0-preview.7.0.0 or later. Storage written by earlier versions is not converted: create it again and re-project the schemas.
+
 ## Dependencies
 
-- [`Pure.RelationalSchema.Self.Schema`](https://github.com/kudima03/Pure.RelationalSchema.Self.Schema/tree/0.1.0-preview.6.2.0) — self-describing table and column definitions that describe how relational schema metadata is stored
-- [`Pure.Primitives.Switches`](https://github.com/kudima03/Pure.Primitives.Switches/tree/2.0.0) — type-safe switch primitives used for `IBool`/`IString` value conversions
-- [`Pure.RelationalSchema.Storage.HashCodes`](https://github.com/kudima03/Pure.RelationalSchema.Storage.HashCodes/tree/0.1.0-preview.2.3.0) — hash code utilities for storage row equality and lookup
+- [`Pure.RelationalSchema.Self.Schema`](https://github.com/kudima03/Pure.RelationalSchema.Self.Schema/tree/0.1.0-preview.7.0.0) — self-describing table and column definitions that describe how relational schema metadata is stored
+- [`Pure.Primitives.Switches`](https://github.com/kudima03/Pure.Primitives.Switches/tree/3.0.0) — type-safe switch primitives used for `IBool`/`IString` value conversions
+- [`Pure.RelationalSchema.Storage.HashCodes`](https://github.com/kudima03/Pure.RelationalSchema.Storage.HashCodes/tree/0.1.0-preview.3.0.0) — hash code utilities for storage row equality and lookup
 
 ## Target Frameworks
 

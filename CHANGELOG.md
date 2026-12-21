@@ -6,6 +6,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** `SchemasIntrojection` reads the stored column order. The columns of a table and of an index, and the column pairs of a foreign key, are sorted by their numeric `position` and no longer depend on the order in which the storage returns rows. Foreign key column pairs are read from the single `foreign_keys_to_columns` table of Pure.RelationalSchema.Self.Schema 0.1.0-preview.7.0.0 instead of the two foreign key link tables. Storage written by Pure.RelationalSchema.Self.Storage.Projection 0.1.0-preview.6.x has neither and is not converted: create the storage again from the new self-schema and re-project the schemas with Projection 0.1.0-preview.7.0.0 or later.
+- **Breaking:** `Equals` of the introjected schema, table, column, column type, index and foreign key throws `NotSupportedException`, as `GetHashCode` and `ToString` already did. Before, an instance compared equal to itself.
+- Updated `Pure.Primitives.Switches` to 3.0.0, `Pure.RelationalSchema.Self.Schema` to 0.1.0-preview.7.0.0 and `Pure.RelationalSchema.Storage.HashCodes` to 0.1.0-preview.3.0.0.
+
 ## [0.1.0-preview.2.0.0] — 2026-11-11
 
 ### Added
