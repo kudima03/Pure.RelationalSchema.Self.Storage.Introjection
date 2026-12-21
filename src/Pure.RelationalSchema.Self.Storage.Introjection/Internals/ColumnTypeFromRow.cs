@@ -25,4 +25,19 @@ internal sealed record ColumnTypeFromRow : IColumnType
     }
 
     public IString Name => _row.Cells[new NameColumn()].Value;
+
+    public bool Equals(ColumnTypeFromRow? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotSupportedException();
+    }
+
+    public override string ToString()
+    {
+        throw new NotSupportedException();
+    }
 }

@@ -32,4 +32,19 @@ internal sealed record SchemaIntrojection : ISchema
         new SchemaForeignKeys(_row.Cells[new UuidColumn()].Value, _schemaDataset).Select(
             x => new ForeignKeyFromRow(x, _schemaDataset)
         );
+
+    public bool Equals(SchemaIntrojection? other)
+    {
+        throw new NotSupportedException();
+    }
+
+    public override int GetHashCode()
+    {
+        throw new NotSupportedException();
+    }
+
+    public override string ToString()
+    {
+        throw new NotSupportedException();
+    }
 }
